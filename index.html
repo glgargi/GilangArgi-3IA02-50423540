@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mahasiswa Planner</title>
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="light">
+
+  <header>
+    <div>
+      <h1>Mahasiswa Planner</h1>
+      <div class="sub">Buat & kelola tugas kampus — tugas, deadline, prioritas, catatan</div>
+    </div>
+    <div class="header-actions">
+      <button id="themeToggle" class="btn btn-ghost icon-btn">
+        <i data-lucide="moon"></i>
+      </button>
+      <button id="seedBtn" class="btn btn-ghost">Isi Contoh</button>
+      <button id="exportBtn" class="btn btn-ghost">Export CSV</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LEFT -->
+    <section class="card">
+      <strong class="card-title">Tambah Tugas Baru</strong>
+
+      <div class="input-group">
+        <label>Mata Kuliah</label>
+        <input id="course" type="text">
+
+        <label>Judul Tugas</label>
+        <input id="title" type="text">
+
+        <label>Deadline</label>
+        <input id="due" type="date">
+
+        <label>Prioritas</label>
+        <select id="prio">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <label>Catatan</label>
+        <textarea id="notes"></textarea>
+
+        <div class="btn-group">
+          <button id="addBtn" class="btn btn-primary">Tambah</button>
+          <button id="clearBtn" class="btn btn-ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><h3 id="totalCount">0</h3><p>Semua</p></div>
+        <div class="stat"><h3 id="dueToday">0</h3><p>Hari ini</p></div>
+        <div class="stat"><h3 id="pendingCount">0</h3><p>Belum</p></div>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <section>
+      <div class="card">
+        <div class="toolbar">
+          <input id="searchInput" placeholder="Cari tugas...">
+          <select id="sortSelect">
+            <option value="default">Terbaru</option>
+            <option value="dueAsc">Deadline ↑</option>
+            <option value="dueDesc">Deadline ↓</option>
+          </select>
+          <select id="filterStatus">
+            <option value="all">Semua</option>
+            <option value="pending">Belum</option>
+            <option value="done">Selesai</option>
+          </select>
+        </div>
+
+        <div id="cardList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Edit Tugas</h3>
+      <input id="m_course">
+      <input id="m_title">
+      <input id="m_due" type="date">
+      <select id="m_prio">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+      <textarea id="m_notes"></textarea>
+
+      <div class="btn-group">
+        <button id="saveEdit" class="btn btn-primary">Simpan</button>
+        <button id="cancelEdit" class="btn btn-ghost">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>
